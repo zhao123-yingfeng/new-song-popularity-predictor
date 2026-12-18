@@ -1,0 +1,40 @@
+# Python 虚拟环境与缓存
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# 运行期临时目录与缓存
+.uploads_tmp/
+.screenshots/
+shots/
+test_assets/
+models/artist_cache.json
+*.log
+
+# 本地公网隧道二进制与临时工具
+tools/
+
+# Node 依赖
+node_modules/
+ppt_build/node_modules/
+
+# 版权受限的音频示例文件（仅本地课堂演示使用，不随仓库分发）
+*.mp3
+*.mp4
+*.m4a
+*.wav
+*.flac
+
+# 文档提取临时文件
+_extract_docx.py
+_oalex.py
+_crossref.py
+doc_text.txt
+
+# 系统与编辑器文件
+.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

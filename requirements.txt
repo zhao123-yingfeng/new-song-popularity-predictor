@@ -1,0 +1,14 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.4
+xgboost>=2.0
+shap>=0.45
+librosa>=0.10
+soundfile>=0.12
+imageio-ffmpeg>=0.4.9
+mutagen>=1.47
+requests>=2.31
+openpyxl>=3.1

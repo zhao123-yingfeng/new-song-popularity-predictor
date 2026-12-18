@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新歌热度预测 · New Song Popularity Predictor</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%23f1ede4' stroke='%233e544c' stroke-width='2'/%3E%3Cg fill='none' stroke='%232f3530' stroke-width='4.5' stroke-linecap='round'%3E%3Cpath d='M14 34v-6M24 42v-22M34 46v-30M44 38v-14M54 34v-6'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="grid-mask"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" width="40" height="40">
+            <rect x="1" y="1" width="42" height="42" rx="12" fill="#f1ede4" stroke="#3e544c" stroke-width="1.5"/>
+            <g fill="none" stroke="#2f3530" stroke-width="2.6" stroke-linecap="round">
+              <path d="M9 23v-2"/><path d="M15 27V17"/><path d="M21 31V13"/><path d="M27 28V16"/><path d="M33 25v-6"/><path d="M38 23v-2"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">新歌热度预测</div>
+          <div class="brand-sub">New Song Popularity Predictor</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="pill pill-model">XGBoost · ROC-AUC 0.83</span>
+        <button class="btn ghost small" id="btnModelInfo" type="button">模型说明</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- ============ 上传区 ============ -->
+    <section id="uploadSection">
+      <div id="heroArea">
+        <div class="hero">
+          <div class="eyebrow">AI MUSIC ANALYTICS</div>
+          <h1 class="hero-title">上传一首歌，<span class="grad-text">预测它会不会火</span></h1>
+          <p class="hero-desc">
+            放入一首歌的 MP3 或 MP4 文件，自动读取歌曲音频特征与标签，结合歌手热度计算程序，
+            用「含艺人特征完整模型 + 纯歌曲特征模型」双模型给出高热度的可能性，并用 SHAP 解释原因。
+          </p>
+          <div class="hero-chips">
+            <span class="chip">MP3 / MP4 自动解析</span>
+            <span class="chip">13 项音频特征 + 标签</span>
+            <span class="chip">歌手热度三路计算</span>
+            <span class="chip">双模型 + SHAP 解释</span>
+          </div>
+        </div>
+
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="上传歌曲文件">
+          <input type="file" id="fileInput" accept=".mp3,.mp4,.m4a,.aac,.wav,.flac,.ogg,.webm,.mov,audio/mpeg,audio/mp4,video/mp4" hidden>
+          <div class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="58" height="58" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="32" cy="32" r="26" stroke="currentColor" opacity="0.28"/>
+              <path d="M32 43V23"/><path d="M24 31l8-8 8 8"/>
+              <path d="M21 46h22" opacity="0.7"/>
+            </svg>
+          </div>
+          <div class="drop-title">拖拽歌曲到这里，或 <span>点击选择文件</span></div>
+          <div class="drop-sub">支持 MP3 / MP4（以及 m4a / wav / flac 等），单个文件最大 100 MB</div>
+          <div class="drop-formats">
+            <span class="fmt">MP3</span><span class="fmt">MP4</span><span class="fmt">M4A</span><span class="fmt">WAV</span><span class="fmt">FLAC</span>
+          </div>
+        </div>
+
+        <div class="upload-error hidden" id="uploadError"></div>
+
+        <div class="three-cards">
+          <div class="mini-card">
+            <div class="mini-icon i-violet">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h2l2-6 4 12 3-9 2 3h5"/></svg>
+            </div>
+            <div>
+              <div class="mini-title">音频特征与标签</div>
+              <div class="mini-desc">解码 mp3/mp4，估算可舞性、能量、调性、BPM、情绪等指标并生成易读标签。</div>
+            </div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-icon i-cyan">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.8-3.6 3.4-5.6 7-5.6s6.2 2 7 5.6"/></svg>
+            </div>
+            <div>
+              <div class="mini-title">歌手热度计算程序</div>
+              <div class="mini-desc">先查网易云 / 酷狗公开接口，再回退内置歌手库；也可按粉丝数等指标用透明公式计算。</div>
+            </div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-icon i-pink">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg>
+            </div>
+            <div>
+              <div class="mini-title">双模型预测 + 可解释</div>
+              <div class="mini-desc">完整模型与纯歌曲模型对照，输出高热度概率、预测热度分及 SHAP 特征贡献。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 加载状态 -->
+      <div id="loadingPanel" class="loading-panel hidden">
+        <div class="card loading-card">
+          <div class="spinner-ring"><div class="spinner"></div></div>
+          <h2 id="loadingTitle">正在分析歌曲…</h2>
+          <div class="loading-file" id="loadingFile"></div>
+          <ul class="loading-steps" id="loadingSteps">
+            <li data-step="0"><span class="step-dot"></span><span class="step-text">读取音频文件与歌曲元数据</span></li>
+            <li data-step="1"><span class="step-dot"></span><span class="step-text">解码音轨并提取音频特征与标签</span></li>
+            <li data-step="2"><span class="step-dot"></span><span class="step-text">匹配歌手档案并计算歌手热度</span></li>
+            <li data-step="3"><span class="step-dot"></span><span class="step-text">双模型预测与 SHAP 解释计算</span></li>
+          </ul>
+          <div class="loading-note">首次分析时音频引擎需要初始化，可能需要十几秒，请稍候。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 分析结果 ============ -->
+    <section id="dashboard" class="hidden">
+      <!-- 文件与播放器 -->
+      <div class="card file-strip">
+        <div class="player-main">
+          <button class="play-btn" id="playBtn" type="button" aria-label="播放 / 暂停">
+            <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="icon-pause hidden" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+          </button>
+          <div class="wave-area">
+            <canvas id="waveformCanvas" height="64"></canvas>
+            <div class="wave-times"><span id="curTime">0:00</span><span id="totTime">0:00</span></div>
+          </div>
+        </div>
+        <div class="file-side">
+          <div class="file-name-row">
+            <span class="file-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+            </span>
+            <span class="file-name" id="fileName">-</span>
+          </div>
+          <div class="file-badges" id="fileBadges"></div>
+          <button class="btn ghost small" id="btnReset" type="button">重新选择歌曲</button>
+        </div>
+      </div>
+
+      <div class="grid-main">
+        <!-- 左列：歌曲信息 + 歌手热度 -->
+        <div class="col-left">
+          <div class="card" id="songFormCard">
+            <div class="card-head">
+              <h2>歌曲信息与歌手热度</h2>
+              <span class="mini">可修改后重新计算</span>
+            </div>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>歌曲名</span>
+                <input type="text" id="inputTitle" maxlength="120" placeholder="歌曲名称">
+              </label>
+              <label class="field">
+                <span>主歌手</span>
+                <input type="text" id="inputArtist" maxlength="80" placeholder="例如：Taylor Swift / 周杰伦">
+              </label>
+              <label class="field">
+                <span>合作歌手（可选）</span>
+                <input type="text" id="inputCoArtists" maxlength="120" placeholder="多个歌手用逗号分隔">
+              </label>
+              <label class="field">
+                <span>发行日期</span>
+                <input type="date" id="inputReleaseDate">
+              </label>
+            </div>
+
+            <label class="switch-row">
+              <input type="checkbox" id="inputExplicit">
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span class="switch-label">歌曲含 Explicit 露骨内容标记</span>
+            </label>
+
+            <div class="block-title">歌手热度计算方式</div>
+            <div class="seg" id="sourceSeg">
+              <button type="button" data-source="auto" class="active">自动（平台优先）</button>
+              <button type="button" data-source="local">内置歌手库</button>
+              <button type="button" data-source="manual">手动指标公式</button>
+            </div>
+            <p class="mini source-hint" id="sourceHint">先用外部音乐平台公开接口估算；接口未命中时自动回退到内置歌手库。</p>
+
+            <div id="manualPanel" class="manual-panel hidden">
+              <div class="manual-grid">
+                <label class="field">
+                  <span>粉丝数</span>
+                  <input type="number" id="mFollowers" min="0" step="1000" placeholder="如 2500000">
+                </label>
+                <label class="field">
+                  <span>月听众数</span>
+                  <input type="number" id="mListeners" min="0" step="1000" placeholder="如 15000000">
+                </label>
+                <label class="field">
+                  <span>平台歌手热度分（0-100）</span>
+                  <input type="number" id="mPlatform" min="0" max="100" step="0.1" placeholder="如 82">
+                </label>
+                <label class="field">
+                  <span>代表作热度分（0-100）</span>
+                  <input type="number" id="mTopSong" min="0" max="100" step="0.1" placeholder="如 90">
+                </label>
+                <label class="field">
+                  <span>近 30 天播放量</span>
+                  <input type="number" id="mPlays" min="0" step="1000" placeholder="如 5000000">
+                </label>
+              </div>
+              <div class="formula-note">
+                计算权重：粉丝数 35% · 月听众 25% · 平台热度分 20% · 代表作热度分 10% · 近 30 天播放量 10%。
+                未填写的指标不参与计算，权重按比例归一化；至少填写一项即可。
+              </div>
+            </div>
+
+            <button class="btn primary full" id="btnRecalc" type="button">
+              <span class="btn-spinner hidden"></span>
+              <span class="btn-label">重新计算热度预测</span>
+            </button>
+
+            <div id="artistResult" class="artist-result"></div>
+          </div>
+        </div>
+
+        <!-- 右列：预测 + SHAP -->
+        <div class="col-right">
+          <div class="card" id="predictionCard">
+            <div class="card-head">
+              <h2>热度预测</h2>
+              <span class="mini">双模型对照 · 高热度定义为 popularity ≥ 60</span>
+            </div>
+            <div id="artistMissingWarn" class="callout warn hidden"></div>
+            <div class="model-grid">
+              <div class="model-box" id="fullModelBox"></div>
+              <div class="model-box" id="songModelBox"></div>
+            </div>
+            <div class="diff-line" id="diffLine"></div>
+          </div>
+
+          <div class="card" id="shapCard">
+            <div class="card-head">
+              <h2>为什么是这个结果</h2>
+              <div class="seg small" id="shapTabs">
+                <button type="button" data-tab="full" class="active">完整模型</button>
+                <button type="button" data-tab="song">纯歌曲模型</button>
+              </div>
+            </div>
+            <div id="shapContent"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 歌曲特征标签 -->
+      <div class="card" id="featuresCard">
+        <div class="card-head">
+          <h2>歌曲特征标签</h2>
+          <span class="mini">本地音频算法估算 · 与平台原始口径近似</span>
+        </div>
+        <div class="tag-list" id="tagList"></div>
+        <div class="info-chips" id="infoChips"></div>
+        <div class="meters" id="metersGrid"></div>
+
+        <details class="advanced">
+          <summary>高级参数：微调音频特征后重新预测</summary>
+          <div class="sliders" id="slidersGrid"></div>
+          <div class="adv-actions">
+            <button class="btn primary small" id="btnApplyAdvanced" type="button">按微调参数重新预测</button>
+            <button class="btn ghost small" id="btnResetAdvanced" type="button">恢复自动提取值</button>
+          </div>
+          <p class="mini adv-note">音频特征由本地算法估算，其中「器乐度 / 人声判断」等指标与平台原始口径存在差异，可按听感微调后重新预测；标签基于自动分析结果生成。</p>
+        </details>
+      </div>
+
+      <div class="disclaimer">
+        <strong>提示：</strong>模型基于 29,415 首 2019–2021 年平台歌曲训练（标签为 popularity ≥ 60），音频特征由本地启发式算法估算，
+        歌手热度来自公开接口/内置歌手库/公式估算，结果仅用于研究与创作参考，不代表实际商业表现。
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>新歌热度预测 · 在线版</span>
+    <span class="dot">·</span>
+    <span>XGBoost + SHAP + 浏览器端音频分析</span>
+  </footer>
+
+  <!-- 模型说明弹窗 -->
+  <div class="modal hidden" id="modelModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">模型与数据说明</h3>
+        <button class="icon-btn" id="btnCloseModal" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body" id="modelModalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+  <audio id="audioPlayer" preload="metadata"></audio>
+  <script src="/assets/analyzer.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

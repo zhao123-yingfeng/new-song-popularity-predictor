@@ -1,0 +1,324 @@
+{
+  "created_at": "2026-12-17T18:15:52",
+  "label_threshold": 60,
+  "n_samples": 29415,
+  "full_features": [
+    "artist_followers_log1p",
+    "artist_followers_missing",
+    "artist_popularity",
+    "artist_popularity_missing",
+    "artist_count",
+    "is_collab",
+    "has_feat",
+    "artist_genres_missing",
+    "danceability",
+    "energy",
+    "key_sin",
+    "key_cos",
+    "loudness",
+    "mode",
+    "speechiness",
+    "acousticness",
+    "instrumentalness",
+    "liveness",
+    "valence",
+    "tempo",
+    "time_signature",
+    "duration_min",
+    "release_year",
+    "release_month_sin",
+    "release_month_cos",
+    "track_name_len",
+    "explicit",
+    "time_signature_irregular",
+    "artist_genre_count"
+  ],
+  "song_features": [
+    "danceability",
+    "energy",
+    "key_sin",
+    "key_cos",
+    "loudness",
+    "mode",
+    "speechiness",
+    "acousticness",
+    "instrumentalness",
+    "liveness",
+    "valence",
+    "tempo",
+    "time_signature",
+    "duration_min",
+    "release_year",
+    "release_month_sin",
+    "release_month_cos",
+    "track_name_len",
+    "explicit",
+    "time_signature_irregular",
+    "artist_genre_count"
+  ],
+  "artist_features": [
+    "artist_followers_log1p",
+    "artist_followers_missing",
+    "artist_popularity",
+    "artist_popularity_missing",
+    "artist_count",
+    "is_collab",
+    "has_feat",
+    "artist_genres_missing"
+  ],
+  "feature_labels": {
+    "artist_followers_log1p": "歌手粉丝规模 (log1p)",
+    "artist_followers_missing": "缺少歌手粉丝数据",
+    "artist_popularity": "歌手热度 (0-100)",
+    "artist_popularity_missing": "缺少歌手热度数据",
+    "artist_count": "参与艺人数",
+    "is_collab": "是否为合作歌曲",
+    "has_feat": "标题含合作标记 (feat./ft.)",
+    "artist_genres_missing": "缺少歌手曲风数据",
+    "danceability": "可舞性",
+    "energy": "能量感",
+    "key_sin": "调性编码 (sin)",
+    "key_cos": "调性编码 (cos)",
+    "loudness": "响度 (dB)",
+    "mode": "大调/小调",
+    "speechiness": "语音/说唱感",
+    "acousticness": "原声度",
+    "instrumentalness": "器乐度",
+    "liveness": "现场感",
+    "valence": "情绪正向度",
+    "tempo": "速度 (BPM)",
+    "time_signature": "拍号",
+    "duration_min": "歌曲时长 (分钟)",
+    "release_year": "发行年份",
+    "release_month_sin": "发行月份编码 (sin)",
+    "release_month_cos": "发行月份编码 (cos)",
+    "track_name_len": "歌名长度",
+    "explicit": "露骨内容标记",
+    "time_signature_irregular": "非典型拍号",
+    "artist_genre_count": "歌手曲风标签数量"
+  },
+  "feature_categories": {
+    "artist_followers_log1p": "艺人/合作",
+    "artist_followers_missing": "艺人/合作",
+    "artist_popularity": "艺人/合作",
+    "artist_popularity_missing": "艺人/合作",
+    "artist_count": "艺人/合作",
+    "is_collab": "艺人/合作",
+    "has_feat": "艺人/合作",
+    "artist_genres_missing": "艺人/合作",
+    "danceability": "音频",
+    "energy": "音频",
+    "key_sin": "音频",
+    "key_cos": "音频",
+    "loudness": "音频",
+    "mode": "音频",
+    "speechiness": "音频",
+    "acousticness": "音频",
+    "instrumentalness": "音频",
+    "liveness": "音频",
+    "valence": "音频",
+    "tempo": "音频",
+    "time_signature": "音频",
+    "duration_min": "歌曲/发行情境",
+    "release_year": "歌曲/发行情境",
+    "release_month_sin": "歌曲/发行情境",
+    "release_month_cos": "歌曲/发行情境",
+    "track_name_len": "歌曲/发行情境",
+    "explicit": "歌曲/发行情境",
+    "time_signature_irregular": "歌曲/发行情境",
+    "artist_genre_count": "歌曲/发行情境"
+  },
+  "medians_full": {
+    "artist_followers_log1p": 11.78028492495697,
+    "artist_followers_missing": 0.0,
+    "artist_popularity": 60.0,
+    "artist_popularity_missing": 0.0,
+    "artist_count": 1.0,
+    "is_collab": 0.0,
+    "has_feat": 0.0,
+    "artist_genres_missing": 0.0,
+    "danceability": 0.674,
+    "energy": 0.649,
+    "key_sin": 0.0,
+    "key_cos": 6.123233995736766e-17,
+    "loudness": -6.894,
+    "mode": 1.0,
+    "speechiness": 0.0647,
+    "acousticness": 0.191,
+    "instrumentalness": 2.41e-06,
+    "liveness": 0.123,
+    "valence": 0.491,
+    "tempo": 122.391,
+    "time_signature": 4.0,
+    "duration_min": 3.307233333333333,
+    "release_year": 2020.0,
+    "release_month_sin": -2.449293598294706e-16,
+    "release_month_cos": 6.123233995736766e-17,
+    "track_name_len": 12.0,
+    "explicit": 0.0,
+    "time_signature_irregular": 0.0,
+    "artist_genre_count": 2.0
+  },
+  "medians_song": {
+    "danceability": 0.674,
+    "energy": 0.649,
+    "key_sin": 0.0,
+    "key_cos": 6.123233995736766e-17,
+    "loudness": -6.894,
+    "mode": 1.0,
+    "speechiness": 0.0647,
+    "acousticness": 0.191,
+    "instrumentalness": 2.41e-06,
+    "liveness": 0.123,
+    "valence": 0.491,
+    "tempo": 122.391,
+    "time_signature": 4.0,
+    "duration_min": 3.307233333333333,
+    "release_year": 2020.0,
+    "release_month_sin": -2.449293598294706e-16,
+    "release_month_cos": 6.123233995736766e-17,
+    "track_name_len": 12.0,
+    "explicit": 0.0,
+    "time_signature_irregular": 0.0,
+    "artist_genre_count": 2.0
+  },
+  "holdout_metrics": {
+    "split": "train 2019-2020, test 2021",
+    "train_n": 24778,
+    "test_n": 4637,
+    "full": {
+      "roc_auc": 0.8308313258907323,
+      "pr_auc": 0.6101249022828409,
+      "accuracy": 0.756954927755014,
+      "precision": 0.6569086651053864,
+      "recall": 0.6746843054720385,
+      "f1": 0.6656778404034411,
+      "balanced_accuracy": 0.7388216416398525,
+      "threshold": 0.5
+    },
+    "song_only": {
+      "roc_auc": 0.7477535312051005,
+      "pr_auc": 0.5753210330603469,
+      "accuracy": 0.676730644813457,
+      "precision": 0.5895196506550219,
+      "recall": 0.3247143716175586,
+      "f1": 0.41876696393951146,
+      "balanced_accuracy": 0.5991426599177235,
+      "threshold": 0.5
+    },
+    "regression_full": {
+      "mae": 13.442481207407862,
+      "rmse": 20.842631353819105,
+      "r2": 0.4038732491617347
+    }
+  },
+  "train_range": {
+    "year_min": 2019,
+    "year_max": 2021,
+    "popularity_mean": 44.73561108278089,
+    "positive_rate": 0.2807751147373789
+  },
+  "followers_by_popularity": [
+    {
+      "popularity": 0,
+      "median_log1p_followers": 3.784189633918261,
+      "n": 53
+    },
+    {
+      "popularity": 5,
+      "median_log1p_followers": 4.966328964917954,
+      "n": 62
+    },
+    {
+      "popularity": 10,
+      "median_log1p_followers": 5.335105210377196,
+      "n": 70
+    },
+    {
+      "popularity": 15,
+      "median_log1p_followers": 6.1903154058531475,
+      "n": 81
+    },
+    {
+      "popularity": 20,
+      "median_log1p_followers": 6.324127668286751,
+      "n": 132
+    },
+    {
+      "popularity": 25,
+      "median_log1p_followers": 6.988413181999592,
+      "n": 173
+    },
+    {
+      "popularity": 30,
+      "median_log1p_followers": 7.578145472419466,
+      "n": 312
+    },
+    {
+      "popularity": 35,
+      "median_log1p_followers": 8.237479288613633,
+      "n": 531
+    },
+    {
+      "popularity": 40,
+      "median_log1p_followers": 8.996713887437512,
+      "n": 806
+    },
+    {
+      "popularity": 45,
+      "median_log1p_followers": 9.732787825815215,
+      "n": 986
+    },
+    {
+      "popularity": 50,
+      "median_log1p_followers": 10.361924545410398,
+      "n": 1137
+    },
+    {
+      "popularity": 55,
+      "median_log1p_followers": 10.95236648713987,
+      "n": 1208
+    },
+    {
+      "popularity": 60,
+      "median_log1p_followers": 11.77453794513295,
+      "n": 1104
+    },
+    {
+      "popularity": 65,
+      "median_log1p_followers": 12.400516265667472,
+      "n": 933
+    },
+    {
+      "popularity": 70,
+      "median_log1p_followers": 13.315022125881557,
+      "n": 664
+    },
+    {
+      "popularity": 75,
+      "median_log1p_followers": 14.001608509034856,
+      "n": 400
+    },
+    {
+      "popularity": 80,
+      "median_log1p_followers": 14.814732312062239,
+      "n": 246
+    },
+    {
+      "popularity": 85,
+      "median_log1p_followers": 15.544346024240792,
+      "n": 119
+    },
+    {
+      "popularity": 90,
+      "median_log1p_followers": 16.232270763658853,
+      "n": 61
+    },
+    {
+      "popularity": 95,
+      "median_log1p_followers": 17.121914469637925,
+      "n": 15
+    }
+  ],
+  "artist_db_size": 10708
+}
